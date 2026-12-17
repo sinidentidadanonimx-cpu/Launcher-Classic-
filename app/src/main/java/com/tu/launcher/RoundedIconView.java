@@ -13,6 +13,7 @@ import android.widget.ImageView;
 
 public class RoundedIconView extends ImageView {
     private final Paint shadowPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint tilePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path clipPath = new Path();
     private final RectF iconBounds = new RectF();
     private final float cornerRadius;
@@ -21,8 +22,9 @@ public class RoundedIconView extends ImageView {
         super(context, attrs);
         float density = getResources().getDisplayMetrics().density;
         cornerRadius = 16 * density;
-        shadowPaint.setColor(Color.WHITE);
+        shadowPaint.setColor(Color.TRANSPARENT);
         shadowPaint.setShadowLayer(4 * density, 0, 2 * density, 0x66000000);
+        tilePaint.setColor(Color.rgb(208, 232, 255));
         setLayerType(LAYER_TYPE_SOFTWARE, null);
 
         ColorMatrix colors = new ColorMatrix();
@@ -30,10 +32,16 @@ public class RoundedIconView extends ImageView {
         setColorFilter(new ColorMatrixColorFilter(colors));
     }
 
+    public void setTileColor(int color) {
+        tilePaint.setColor(color);
+        invalidate();
+    }
+
     @Override
     protected void onDraw(Canvas canvas) {
         iconBounds.set(2, 2, getWidth() - 2, getHeight() - 2);
         canvas.drawRoundRect(iconBounds, cornerRadius, cornerRadius, shadowPaint);
+        canvas.drawRoundRect(iconBounds, cornerRadius, cornerRadius, tilePaint);
 
         clipPath.reset();
         clipPath.addRoundRect(iconBounds, cornerRadius, cornerRadius, Path.Direction.CW);

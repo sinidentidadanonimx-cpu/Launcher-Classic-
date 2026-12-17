@@ -2,6 +2,7 @@
     <string name="search_apps">Buscar con Google</string>
     <string name="choose_apps">Elegir apps</string>
     <string name="choose_apps_title">Elegir apps visibles</string>
+    <string name="no_browser">No hay una app de búsqueda o navegador disponible</string>
     <string name="no_apps">No hay aplicaciones disponibles</string>
     <string name="no_search_results">No se encontraron aplicaciones</string>
 </resources>

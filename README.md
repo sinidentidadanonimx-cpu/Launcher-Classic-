@@ -1,6 +1,6 @@
 # Launcher Classic
 
-Lanzador de aplicaciones Android con cuadrícula de cuatro columnas, búsqueda local, selección persistente de apps y detección automática de nuevas aplicaciones, pensado para la pantalla cuadrada y el teclado/trackpad del BlackBerry Classic. Los iconos conservan el arte de cada app y se muestran en tiles uniformes redondeados, con color y sombra suave.
+Lanzador de aplicaciones Android con cuadrícula de cuatro columnas, filtro local, búsqueda web, selección persistente y detección de apps instaladas en Android Runtime. Los iconos conservan el arte de cada app dentro de tiles uniformes redondeados, con colores suaves y sombra.
 
 ## Compatibilidad y límites
 
@@ -8,6 +8,7 @@ Lanzador de aplicaciones Android con cuadrícula de cuatro columnas, búsqueda l
 - La app usa solo widgets Android nativos, sin Kotlin ni dependencias AndroidX.
 - El workflow de Actions genera una variante release no depurable, firmada con esquema v1 para runtimes Android antiguos, y publica el artefacto `app-release`.
 - Es una aplicación Android con aspecto de lanzador; no reemplaza la pantalla de inicio nativa de BB10.
+- Solo puede detectar y abrir aplicaciones Android que el PackageManager del Android Runtime expone con una actividad de lanzamiento. Las apps BAR/nativas de BB10 no son visibles ni se pueden abrir desde este APK.
 - La instalación directa de APK no está confirmada en todos los firmwares de BB10.3.3. Un build correcto y una firma v1 válida no garantizan que el instalador del BlackBerry Classic acepte el paquete.
 
 ## Compilar

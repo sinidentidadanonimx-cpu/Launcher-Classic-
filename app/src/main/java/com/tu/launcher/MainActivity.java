@@ -5,17 +5,20 @@ import android.app.AlertDialog;
 import android.content.ComponentName;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.app.SearchManager;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
+import android.net.Uri;
 import android.os.Bundle;
-import android.text.Editable;
-import android.text.TextWatcher;
 import android.view.View;
+import android.view.KeyEvent;
+import android.view.inputmethod.EditorInfo;
 import android.widget.AdapterView;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.GridView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -51,6 +54,25 @@ public class MainActivity extends Activity {
 
         searchField = (EditText) findViewById(R.id.searchApps);
         emptyState = (TextView) findViewById(R.id.emptyState);
+        findViewById(R.id.googleLogo).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                launchGoogleSearch();
+            }
+        });
+        searchField.setOnEditorActionListener(new TextView.OnEditorActionListener() {
+            @Override
+            public boolean onEditorAction(TextView view, int actionId, KeyEvent event) {
+                boolean enterPressed = event != null
+                        && event.getKeyCode() == KeyEvent.KEYCODE_ENTER
+                        && event.getAction() == KeyEvent.ACTION_DOWN;
+                if (actionId == EditorInfo.IME_ACTION_SEARCH || enterPressed) {
+                    launchGoogleSearch();
+                    return true;
+                }
+                return false;
+            }
+        });
         Button chooseApps = (Button) findViewById(R.id.chooseApps);
         chooseApps.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -58,21 +80,30 @@ public class MainActivity extends Activity {
                 showAppPicker();
             }
         });
-        searchField.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-            }
+    }
 
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
-                appsAdapter.filter(s.toString());
-                updateEmptyState();
-            }
+    private void launchGoogleSearch() {
+        String query = searchField.getText().toString().trim();
+        if (query.length() == 0) {
+            return;
+        }
 
-            @Override
-            public void afterTextChanged(Editable s) {
-            }
-        });
+        Intent searchIntent = new Intent(Intent.ACTION_WEB_SEARCH);
+        searchIntent.putExtra(SearchManager.QUERY, query);
+        if (searchIntent.resolveActivity(getPackageManager()) != null) {
+            startActivity(searchIntent);
+            return;
+        }
+
+        Intent browserIntent = new Intent(
+                Intent.ACTION_VIEW,
+                Uri.parse("https://www.google.com/search?q=" + Uri.encode(query))
+        );
+        if (browserIntent.resolveActivity(getPackageManager()) != null) {
+            startActivity(browserIntent);
+        } else {
+            Toast.makeText(this, R.string.no_browser, Toast.LENGTH_SHORT).show();
+        }
     }
 
     @Override
@@ -169,10 +200,6 @@ public class MainActivity extends Activity {
         boolean isEmpty = appsAdapter.getCount() == 0;
         appsGrid.setVisibility(isEmpty ? View.GONE : View.VISIBLE);
         emptyState.setVisibility(isEmpty ? View.VISIBLE : View.GONE);
-        if (isEmpty && searchField.getText().length() > 0) {
-            emptyState.setText(R.string.no_search_results);
-        } else {
-            emptyState.setText(R.string.no_apps);
-        }
+        emptyState.setText(R.string.no_apps);
     }
 }

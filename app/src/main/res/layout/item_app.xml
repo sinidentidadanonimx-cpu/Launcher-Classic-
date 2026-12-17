@@ -9,9 +9,8 @@
         android:id="@+id/iconApp"
         android:layout_width="68dp"
         android:layout_height="68dp"
-        android:background="@drawable/app_icon_background"
-        android:padding="2dp"
-        android:scaleType="centerCrop" />
+        android:padding="7dp"
+        android:scaleType="fitCenter" />
     <TextView
         android:id="@+id/nameApp"
         android:layout_width="match_parent"

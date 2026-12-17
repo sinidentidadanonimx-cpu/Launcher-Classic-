@@ -6,51 +6,38 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
-import android.widget.ImageView;
 import android.widget.TextView;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 public class AppsAdapter extends BaseAdapter {
+    private static final int[] TILE_COLORS = {
+            0xFFE6DFF5, 0xFFD8E8FF, 0xFFFFE0C2, 0xFFD5EAD5,
+            0xFFF7D7E2, 0xFFFFF0B3, 0xFFCEEBEF, 0xFFE4D8CF
+    };
+
     private final Context context;
-    private final List<ResolveInfo> allApps = new ArrayList<>();
-    private final List<ResolveInfo> visibleApps = new ArrayList<>();
-    private String currentQuery = "";
+    private final List<ResolveInfo> apps = new ArrayList<>();
 
     public AppsAdapter(Context context) {
         this.context = context;
     }
 
     public void setApps(List<ResolveInfo> apps) {
-        allApps.clear();
-        allApps.addAll(apps);
-        filter(currentQuery);
-    }
-
-    public void filter(String query) {
-        currentQuery = query;
-        visibleApps.clear();
-        String normalizedQuery = query.trim().toLowerCase(Locale.getDefault());
-        for (ResolveInfo app : allApps) {
-            String label = app.loadLabel(context.getPackageManager()).toString();
-            if (normalizedQuery.length() == 0
-                    || label.toLowerCase(Locale.getDefault()).contains(normalizedQuery)) {
-                visibleApps.add(app);
-            }
-        }
+        this.apps.clear();
+        this.apps.addAll(apps);
         notifyDataSetChanged();
     }
 
     @Override
     public int getCount() {
-        return visibleApps.size();
+        return apps.size();
     }
 
     @Override
     public ResolveInfo getItem(int position) {
-        return visibleApps.get(position);
+        return apps.get(position);
     }
 
     @Override
@@ -65,7 +52,7 @@ public class AppsAdapter extends BaseAdapter {
         if (row == null) {
             row = LayoutInflater.from(context).inflate(R.layout.item_app, parent, false);
             holder = new ViewHolder();
-            holder.icon = (ImageView) row.findViewById(R.id.iconApp);
+            holder.icon = (RoundedIconView) row.findViewById(R.id.iconApp);
             holder.name = (TextView) row.findViewById(R.id.nameApp);
             row.setTag(holder);
         } else {
@@ -74,12 +61,14 @@ public class AppsAdapter extends BaseAdapter {
 
         ResolveInfo app = getItem(position);
         holder.icon.setImageDrawable(app.loadIcon(context.getPackageManager()));
+        String packageName = app.activityInfo.packageName;
+        holder.icon.setTileColor(TILE_COLORS[(packageName.hashCode() & 0x7fffffff) % TILE_COLORS.length]);
         holder.name.setText(app.loadLabel(context.getPackageManager()));
         return row;
     }
 
     private static class ViewHolder {
-        ImageView icon;
+        RoundedIconView icon;
         TextView name;
     }
 }

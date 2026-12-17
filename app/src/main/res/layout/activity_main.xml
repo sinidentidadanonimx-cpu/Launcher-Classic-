@@ -16,6 +16,7 @@
         android:paddingRight="14dp">
 
         <com.tu.launcher.GoogleWordmarkView
+            android:id="@+id/googleLogo"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:gravity="center"
@@ -33,6 +34,7 @@
             android:inputType="text|textNoSuggestions"
             android:paddingLeft="8dp"
             android:paddingRight="4dp"
+            android:selectAllOnFocus="false"
             android:singleLine="true"
             android:textColor="#202124"
             android:textColorHint="#5F6368"
