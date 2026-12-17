@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<qnx xmlns="http://www.qnx.com/schemas/application/1.0">
+    <id>com.tu.classiclauncher</id>
+    <name>Classic Launcher</name>
+    <versionNumber>1.0.0</versionNumber>
+    <buildId>1</buildId>
+    <description>Native BlackBerry 10 launcher using the Invocation Framework</description>
+    <author>Classic Launcher</author>
+
+    <initialWindow>
+        <systemChrome>none</systemChrome>
+        <transparent>false</transparent>
+        <autoOrients>false</autoOrients>
+    </initialWindow>
+
+    <env var="LD_LIBRARY_PATH" value="app/native/lib:/usr/lib/qt4/lib"/>
+    <action system="true">run_native</action>
+    <asset path="armle-v7/ClassicLauncher" entry="true" type="Qnx/Elf">ClassicLauncher</asset>
+    <asset path="assets">assets</asset>
+</qnx>

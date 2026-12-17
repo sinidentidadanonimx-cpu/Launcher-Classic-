@@ -4,6 +4,8 @@ Lanzador de aplicaciones Android con cuadrícula de cuatro columnas, filtro loca
 
 ## Compatibilidad y límites
 
+- El proyecto nativo Cascades BB10 está separado en `bb10/`; usa el Invocation Framework y requiere BlackBerry Native SDK 10.3.1 para compilarse y probarse en el dispositivo. Su consulta devuelve targets compatibles, no garantiza un inventario completo de apps BAR.
+
 - El APK compila contra Android API 18 y usa API mínima 17 y objetivo 27, como el APK de Google Translate probado en el BlackBerry Classic.
 - La app usa solo widgets Android nativos, sin Kotlin ni dependencias AndroidX.
 - El workflow de Actions genera una variante release no depurable, firmada con esquema v1 para runtimes Android antiguos, y publica el artefacto `app-release`.
