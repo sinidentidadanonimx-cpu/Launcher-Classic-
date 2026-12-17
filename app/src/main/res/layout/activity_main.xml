@@ -6,20 +6,38 @@
     android:orientation="vertical"
     android:padding="12dp">
 
-    <EditText
-        android:id="@+id/searchApps"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="48dp"
-        android:background="@drawable/rounded_grey"
-        android:hint="@string/search_apps"
-        android:imeOptions="actionSearch"
-        android:inputType="text|textNoSuggestions"
-        android:paddingLeft="12dp"
-        android:paddingRight="12dp"
-        android:singleLine="true"
-        android:textColor="#FFFFFF"
-        android:textColorHint="#BBBBBB"
-        android:textSize="16sp" />
+        android:background="@drawable/search_bar_background"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="14dp"
+        android:paddingRight="14dp">
+
+        <com.tu.launcher.GoogleWordmarkView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/searchApps"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            android:hint="@string/search_apps"
+            android:imeOptions="actionSearch"
+            android:inputType="text|textNoSuggestions"
+            android:paddingLeft="8dp"
+            android:paddingRight="4dp"
+            android:singleLine="true"
+            android:textColor="#202124"
+            android:textColorHint="#5F6368"
+            android:textSize="16sp" />
+    </LinearLayout>
 
     <FrameLayout
         android:layout_width="match_parent"
@@ -31,13 +49,12 @@
             android:id="@+id/appsGrid"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:columnWidth="84dp"
             android:gravity="center"
             android:horizontalSpacing="0dp"
             android:listSelector="@drawable/app_item_background"
             android:numColumns="4"
             android:stretchMode="columnWidth"
-            android:verticalSpacing="4dp" />
+            android:verticalSpacing="8dp" />
 
         <TextView
             android:id="@+id/emptyState"
@@ -48,4 +65,17 @@
             android:textColor="#BBBBBB"
             android:visibility="gone" />
     </FrameLayout>
+
+    <Button
+        android:id="@+id/chooseApps"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/choose_apps_background"
+        android:minWidth="160dp"
+        android:text="@string/choose_apps"
+        android:textColor="#202124"
+        android:textSize="15sp"
+        android:textAllCaps="false" />
 </LinearLayout>

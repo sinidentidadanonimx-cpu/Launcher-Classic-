@@ -1,6 +1,6 @@
 # Launcher Classic
 
-Lanzador de aplicaciones Android con cuadrícula, búsqueda y navegación por foco, pensado para la pantalla cuadrada y el teclado/trackpad del BlackBerry Classic.
+Lanzador de aplicaciones Android con cuadrícula de cuatro columnas, búsqueda local, selección persistente de apps y detección automática de nuevas aplicaciones, pensado para la pantalla cuadrada y el teclado/trackpad del BlackBerry Classic. Los iconos conservan el arte de cada app y se muestran en tiles uniformes redondeados, con color y sombra suave.
 
 ## Compatibilidad y límites
 
