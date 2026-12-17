@@ -4,17 +4,20 @@
     android:layout_height="wrap_content"
     android:orientation="vertical"
     android:gravity="center"
-    android:padding="6dp">
-    <ImageView
+    android:padding="4dp">
+    <com.tu.launcher.RoundedIconView
         android:id="@+id/iconApp"
-        android:layout_width="60dp"
-        android:layout_height="60dp"
-        android:background="@drawable/rounded_grey" />
+        android:layout_width="68dp"
+        android:layout_height="68dp"
+        android:background="@drawable/app_icon_background"
+        android:padding="2dp"
+        android:scaleType="centerCrop" />
     <TextView
         android:id="@+id/nameApp"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:gravity="center"
+        android:paddingTop="3dp"
         android:textColor="#FFFFFF"
-        android:textSize="11sp"
-        android:maxLines="1" />
+        android:textSize="11sp" />
 </LinearLayout>
