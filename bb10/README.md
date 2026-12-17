@@ -16,6 +16,13 @@ build for the `Device-Release` or `Device-Debug` configuration. Package
 `bar-descriptor.xml` together with the generated `armle-v7/ClassicLauncher`
 executable and `assets/`.
 
+GitHub Actions has a manual `Build native BB10 BAR` workflow. To use it, set
+the repository Actions variable `BB10_SDK_IMAGE` to a Docker image that
+contains the **authorized** BlackBerry Native SDK 10.3.1.995 and its
+`/root/bbndk/bbndk-env_10_3_1_995.sh` environment script. The workflow compiles
+and packages an unsigned development-mode BAR as an Actions artifact; it does
+not download or redistribute the proprietary SDK.
+
 The Native SDK and a BB10 device/emulator are required to compile, install and
 verify this project. The Android project at the repository root remains
 separate.

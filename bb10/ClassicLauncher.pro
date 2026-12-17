@@ -1,14 +1,13 @@
 QT += cascades
-CONFIG += qt warn_on cascades10
+CONFIG += qt warn_on
 TARGET = ClassicLauncher
 TEMPLATE = app
 LIBS += -lbbsystem
+DESTDIR = $$OUT_PWD/../armle-v7
 
 SOURCES += src/main.cpp \
            src/applicationui.cpp
 
 HEADERS += src/applicationui.hpp
-
-DESTDIR = $$PWD/armle-v7
 
 # Cascades QML and resources are packaged as BAR assets by bar-descriptor.xml.

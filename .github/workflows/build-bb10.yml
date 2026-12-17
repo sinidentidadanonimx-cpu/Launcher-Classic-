@@ -1,0 +1,67 @@
+name: Build native BB10 BAR
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Require authorized BB10 SDK image
+        env:
+          BB10_SDK_IMAGE: ${{ vars.BB10_SDK_IMAGE }}
+        run: |
+          if [ -z "$BB10_SDK_IMAGE" ]; then
+            echo "::error::Set the repository Actions variable BB10_SDK_IMAGE to an authorized Docker image containing BlackBerry Native SDK 10.3.1.995."
+            exit 1
+          fi
+          echo "BB10_SDK_IMAGE=$BB10_SDK_IMAGE" >> "$GITHUB_ENV"
+
+      - name: Build and package BAR
+        run: |
+          docker pull --platform linux/386 "$BB10_SDK_IMAGE"
+          docker run --rm --platform linux/386 \
+            -v "$GITHUB_WORKSPACE:/src" \
+            -w /src/bb10 \
+            "$BB10_SDK_IMAGE" \
+            bash -lc '
+              set -euo pipefail
+              source /root/bbndk/bbndk-env_10_3_1_995.sh
+              command -v qmake
+              command -v qcc
+              command -v blackberry-nativepackager
+
+              mkdir -p build armle-v7
+              if [ ! -f build/buildid.txt ]; then
+                printf "1\n" > build/buildid.txt
+              fi
+              (
+                cd build
+                qmake -spec blackberry-armv7le-qcc CONFIG+=device ../ClassicLauncher.pro
+                make -j"$(nproc)"
+              )
+
+              blackberry-nativepackager \
+                -package build/ClassicLauncher.bar \
+                -devMode \
+                -buildIdFile build/buildid.txt \
+                bar-descriptor.xml \
+                -configuration Device-Release
+              unzip -t build/ClassicLauncher.bar
+              unzip -p build/ClassicLauncher.bar META-INF/MANIFEST.MF \
+                | grep -E "^(Package-Id|Application-Name|Application-Version):"
+            '
+
+      - name: Upload BAR artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: classic-launcher-bb10-bar
+          path: bb10/build/ClassicLauncher.bar
+          if-no-files-found: error
+          retention-days: 30
